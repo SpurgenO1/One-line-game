@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Line Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #3b82f6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 15px;
+        }
+
+        /* Animated background with colorful orbs matching the design */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 50% 20%, rgba(168, 85, 247, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.3) 0%, transparent 50%);
+            animation: gradientShift 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, 50px) scale(1.05); }
+            50% { transform: translate(-30px, 80px) scale(1.1); }
+            75% { transform: translate(80px, -30px) scale(1.05); }
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 70%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 70% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 40%);
+            animation: pulseBackground 8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes pulseBackground {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* White card container matching the design exactly */
+        .container {
+            width: 95%;
+            max-width: 550px;
+            background: white;
+            border-radius: 30px;
+            padding: 35px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: slideIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 1;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-80px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Added logo styling */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #6366f1 0%, #ec4899 50%, #8b5cf6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            box-shadow: 0 12px 35px rgba(99, 102, 241, 0.4);
+            animation: logoPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-text {
+            font-size: 0.85em;
+            color: #6366f1;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        /* Added tagline styling */
+        .tagline {
+            font-size: 0.9em;
+            color: #ec4899;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-top: 8px;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+            text-transform: uppercase;
+        }
+        /* End logo styling */
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        /* Title with lightning bolt icon in blue/purple */
+        .header h1 {
+            color: #6366f1;
+            font-size: 2.2em;
+            margin-bottom: 8px;
+            animation: titlePulse 2s ease-in-out infinite;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 0.95em;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            font-weight: 500;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sound toggle button positioned in top right */
+        .sound-toggle {
+            position: absolute;
+            top: -10px;
+            right: 0;
+            background: #6366f1;
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .sound-toggle:hover {
+            transform: scale(1.15) rotate(15deg);
+            box-shadow: 0 12px 40px rgba(99, 102, 241, 0.5);
+        }
+
+        .sound-toggle:active {
+            transform: scale(0.95);
+        }
+
+        /* Pink "How to Play" section matching design */
+        .info-section {
+            background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+            padding: 22px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            color: white;
+            animation: slideInLeft 0.8s ease-out 0.1s both;
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.3);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .info-section h2 {
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+        }
+
+        .info-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-section li {
+            margin: 8px 0;
+            padding-left: 28px;
+            position: relative;
+            animation: fadeInUp 0.6s ease-out both;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        .info-section li:nth-child(1) { animation-delay: 0.2s; }
+        .info-section li:nth-child(2) { animation-delay: 0.3s; }
+        .info-section li:nth-child(3) { animation-delay: 0.4s; }
+        .info-section li:nth-child(4) { animation-delay: 0.5s; }
+
+        .info-section li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: white;
+            animation: checkMark 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+            font-size: 1.1em;
+        }
+
+        @keyframes checkMark {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* Dark navy canvas container */
+        .canvas-container {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 25px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 15px rgba(0, 0, 0, 0.5), 0 12px 35px rgba(0, 0, 0, 0.2);
+            animation: slideInUp 0.8s ease-out 0.2s both;
+            border: 2px solid rgba(99, 102, 241, 0.2);
+            position: relative;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        canvas {
+            width: 100%;
+            height: 350px;
+            border-radius: 18px;
+            cursor: crosshair;
+            display: block;
+            background: linear-gradient(135deg, #0f172a 0%, #1a202c 100%);
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        canvas:hover {
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5), 0 0 30px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Progress bar styling */
+        .progress-bar {
+            background: rgba(30, 41, 59, 0.6);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+            animation: slideInUp 0.8s ease-out 0.15s both;
+            border: 2px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ec4899 0%, #6366f1 100%);
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 0;
+            animation: fadeInUp 0.9s ease-out 0.3s both;
+        }
+
+        /* Pink RESET button matching design */
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(236, 72, 153, 0.6);
+        }
+
+        .btn-reset:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-next:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(99, 102, 241, 0.6);
+        }
+
+        .btn-next:active {
+            transform: translateY(-1px);
+        }
+
+        /* Modal animations */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(15px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                backdrop-filter: blur(0px);
+            }
+            to {
+                opacity: 1;
+                backdrop-filter: blur(15px);
+            }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 45px;
+            border-radius: 35px;
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            animation: modalBounce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes modalBounce {
+            0% {
+                transform: scale(0.2) rotateX(90deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.08);
+            }
+            100% {
+                transform: scale(1) rotateX(0deg);
+                opacity: 1;
+            }
+        }
+
+        .modal-icon {
+            font-size: 90px;
+            margin-bottom: 20px;
+            animation: iconBounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-30px) scale(1.15);
+            }
+        }
+
+        .modal h2 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 900;
+            animation: slideInDown 0.7s ease-out 0.2s both;
+            color: #6366f1;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.7s ease-out 0.3s both;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            animation: fadeInUp 0.7s ease-out 0.4s both;
+            flex-wrap: wrap;
+        }
+
+        .modal button {
+            background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+            color: white;
+            padding: 14px 25px;
+            font-weight: 900;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            flex: 1;
+            min-width: 140px;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+            border: none;
+        }
+
+        .modal button:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 12px 35px rgba(236, 72, 153, 0.5);
+        }
+
+        .modal button:active {
+            transform: scale(0.98);
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: confettiFall 4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            pointer-events: none;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateX(150px) rotate(720deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            box-shadow: 0 0 15px currentColor;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(var(--tx)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Add rocket animation styles */
+        .rocket {
+            position: fixed;
+            font-size: 80px;
+            animation: rocketFly 3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            pointer-events: none;
+            z-index: 3000;
+            filter: drop-shadow(0 0 20px rgba(236, 72, 153, 0.8));
+        }
+
+        @keyframes rocketFly {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-200px) rotate(-20deg) scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-800px) rotate(-45deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .rocket-trail {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2999;
+        }
+
+        @keyframes trailFade {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+        /* End rocket animation styles */
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            canvas {
+                height: 280px;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+
+            .modal h2 {
+                font-size: 2em;
+            }
+
+            .modal-icon {
+                font-size: 70px;
+            }
+        }
+
+        /* Mobile-first responsive improvements */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 20px;
+                border-radius: 25px;
+            }
+
+            .header h1 {
+                font-size: 1.6em;
+            }
+
+            .header p {
+                font-size: 0.9em;
+            }
+
+            .sound-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+                top: -5px;
+                right: 5px;
+            }
+
+            .info-section {
+                padding: 18px;
+                border-radius: 15px;
+                margin-bottom: 20px;
+            }
+
+            .info-section h2 {
+                font-size: 1.1em;
+            }
+
+            .info-section li {
+                font-size: 0.9em;
+                margin: 6px 0;
+            }
+
+            canvas {
+                height: 300px;
+            }
+
+            button {
+                padding: 12px;
+                font-size: 14px;
+                border-radius: 12px;
+            }
+
+            .modal-content {
+                padding: 25px 15px;
+                max-width: 90%;
+            }
+
+            .modal h2 {
+                font-size: 1.8em;
+            }
+
+            .modal-icon {
+                font-size: 60px;
+            }
+
+            .logo {
+                width: 70px;
+                height: 70px;
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+                border-radius: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.4em;
+            }
+
+            .info-section {
+                padding: 15px;
+            }
+
+            .info-section h2 {
+                font-size: 1em;
+            }
+
+            .info-section li {
+                font-size: 0.85em;
+                padding-left: 24px;
+            }
+
+            canvas {
+                height: 250px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 13px;
+            }
+
+            .controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .modal-content {
+                padding: 20px 12px;
+            }
+
+            .modal h2 {
+                font-size: 1.5em;
+            }
+
+            .logo {
+                width: 65px;
+                height: 65px;
+                font-size: 35px;
+            }
+
+            .logo-text {
+                font-size: 0.75em;
+            }
+        }
+        /* End mobile optimization */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <div class="logo">⚡</div>
+            <div class="tagline">we can! we will!</div>
+        </div>
+
+        <button class="sound-toggle" id="soundToggle" title="Toggle Sound">🔊</button>
+        
+        <div class="header">
+            <h1>⚡ One Line Challenge</h1>
+            <p>Connect all dots in one continuous line!</p>
+        </div>
+
+        <div class="info-section">
+            <h2>📋 How to Play</h2>
+            <ul>
+                <li>Tap any dot to start drawing</li>
+                <li>Drag through all lines without lifting</li>
+                <li>Visit every edge exactly once</li>
+                <li>Complete the puzzle to win!</li>
+            </ul>
+        </div>
+
+        <div class="canvas-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar">0%</div>
+            </div>
+            <canvas id="gameCanvas"></canvas>
+        </div>
+
+        <div class="controls">
+            <button class="btn-reset" id="resetBtn">🔄 RESET</button>
+            <button class="btn-next" id="nextPuzzleBtn">🎲 NEXT PUZZLE</button>
+        </div>
+    </div>
+
+    <div class="modal win-modal" id="winModal">
+        <div class="modal-content">
+            <div class="modal-icon">🏆</div>
+            <h2>AMAZING!</h2>
+            <p>You've mastered the puzzle!</p>
+            <div class="modal-buttons">
+                <button id="continueBtn">Continue to Form</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal lose-modal" id="loseModal">
+        <div class="modal-content">
+            <div class="modal-icon">💪</div>
+            <h2>ALMOST THERE!</h2>
+            <p id="loseMessage">Want to try again?</p>
+            <div class="modal-buttons" id="loseButtons">
+                <button id="retryBtn">🔄 Retry</button>
+                <button id="endBtn">End Game</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let audioContext;
+        let soundEnabled = true;
+
+        const puzzles = [
+            {
+                name: "Pentagon Plus",
+                difficulty: "Moderate",
+                nodes: [
+                    { id: 1, x: 0.5, y: 0.15 },
+                    { id: 2, x: 0.85, y: 0.4 },
+                    { id: 3, x: 0.7, y: 0.8 },
+                    { id: 4, x: 0.3, y: 0.8 },
+                    { id: 5, x: 0.15, y: 0.4 },
+                ],
+                edges: [
+                    [1, 2], [2, 3], [3, 4], [4, 5], [5, 1], [1, 3], [2, 4], [3, 5], [1, 4], [2, 5],
+                ],
+            },
+            {
+                name: "Hexagon Web",
+                difficulty: "Moderate",
+                nodes: [
+                    { id: 1, x: 0.5, y: 0.1 },
+                    { id: 2, x: 0.85, y: 0.35 },
+                    { id: 3, x: 0.85, y: 0.65 },
+                    { id: 4, x: 0.5, y: 0.9 },
+                    { id: 5, x: 0.15, y: 0.65 },
+                    { id: 6, x: 0.15, y: 0.35 },
+                ],
+                edges: [
+                    [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 1], [1, 4], [2, 5], [3, 6], [1, 3], [2, 4], [5, 6],
+                ],
+            },
+            {
+                name: "Star Hub",
+                difficulty: "Moderate",
+                nodes: [
+                    { id: 1, x: 0.5, y: 0.15 },
+                    { id: 2, x: 0.75, y: 0.4 },
+                    { id: 3, x: 0.85, y: 0.7 },
+                    { id: 4, x: 0.5, y: 0.85 },
+                    { id: 5, x: 0.15, y: 0.7 },
+                    { id: 6, x: 0.25, y: 0.4 },
+                    { id: 7, x: 0.5, y: 0.5 },
+                ],
+                edges: [
+                    [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 1], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7],
+                ],
+            },
+            {
+                name: "Diamond Network",
+                difficulty: "Moderate",
+                nodes: [
+                    { id: 1, x: 0.5, y: 0.2 },
+                    { id: 2, x: 0.8, y: 0.5 },
+                    { id: 3, x: 0.5, y: 0.8 },
+                    { id: 4, x: 0.2, y: 0.5 },
+                    { id: 5, x: 0.5, y: 0.5 },
+                ],
+                edges: [
+                    [1, 2], [2, 3], [3, 4], [4, 1], [1, 5], [2, 5], [3, 5], [4, 5], [1, 3], [2, 4],
+                ],
+            },
+            {
+                name: "Octagon Ring",
+                difficulty: "Moderate",
+                nodes: [
+                    { id: 1, x: 0.5, y: 0.1 },
+                    { id: 2, x: 0.75, y: 0.2 },
+                    { id: 3, x: 0.85, y: 0.5 },
+                    { id: 4, x: 0.75, y: 0.8 },
+                    { id: 5, x: 0.5, y: 0.9 },
+                    { id: 6, x: 0.25, y: 0.8 },
+                    { id: 7, x: 0.15, y: 0.5 },
+                    { id: 8, x: 0.25, y: 0.2 },
+                ],
+                edges: [
+                    [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 1], [1, 4], [2, 5], [3, 6], [4, 7], [5, 8], [1, 5],
+                ],
+            },
+        ];
+
+        let currentPuzzleIndex = 0;
+        let puzzle = puzzles[0];
+
+        function initAudio() {
+            if (!audioContext) {
+                try {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                } catch (e) {
+                    console.log("[v0] Audio context error:", e);
+                }
+            }
+        }
+
+        function playSound(frequency, duration, type = "sine", volume = 0.3) {
+            if (!soundEnabled || !audioContext) return;
+
+            try {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = frequency;
+                oscillator.type = type;
+
+                gainNode.gain.setValueAtTime(volume, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + duration);
+            } catch (e) {
+                console.log("[v0] Sound error:", e);
+            }
+        }
+
+        function playWinSound() {
+            const frequencies = [523.25, 659.25, 783.99, 1046.5];
+            frequencies.forEach((freq, i) => {
+                setTimeout(() => playSound(freq, 0.3, "sine", 0.4), i * 120);
+            });
+        }
+
+        function playLoseSound() {
+            const frequencies = [400, 300, 200, 150];
+            frequencies.forEach((freq, i) => {
+                setTimeout(() => playSound(freq, 0.3, "sine", 0.35), i * 100);
+            });
+        }
+
+        function playConnectSound() {
+            playSound(800, 0.15, "sine", 0.35);
+        }
+
+        function playInvalidSound() {
+            playSound(200, 0.2, "sawtooth", 0.3);
+        }
+
+        function playPuzzleChangeSound() {
+            const frequencies = [440, 550, 660];
+            frequencies.forEach((freq, i) => {
+                setTimeout(() => playSound(freq, 0.2, "sine", 0.3), i * 80);
+            });
+        }
+
+        document.getElementById("soundToggle").addEventListener("click", function () {
+            soundEnabled = !soundEnabled;
+            this.textContent = soundEnabled ? "🔊" : "🔇";
+            if (soundEnabled) {
+                initAudio();
+                playSound(440, 0.1, "sine", 0.2);
+            }
+        });
+
+        document.addEventListener("click", initAudio, { once: true });
+        document.addEventListener("touchstart", initAudio, { once: true });
+
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        const progressBar = document.getElementById("progressBar");
+
+        let isDrawing = false;
+        let path = [];
+        let visitedEdges = new Set();
+        let currentNode = null;
+        let hasRetried = false;
+        let invalidPathActive = false;
+
+        const COLORS = ["#FF6B6B", "#4ECDC4", "#45B7D1", "#FFA07A", "#98D8C8", "#F7DC6F", "#E74C3C", "#3498DB", "#9B59B6", "#1ABC9C"];
+
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            drawPuzzle();
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+
+        function drawPuzzle() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            puzzle.edges.forEach((edge, idx) => {
+                const [nodeId1, nodeId2] = edge;
+                const node1 = puzzle.nodes.find((n) => n.id === nodeId1);
+                const node2 = puzzle.nodes.find((n) => n.id === nodeId2);
+
+                const x1 = node1.x * canvas.width;
+                const y1 = node1.y * canvas.height;
+                const x2 = node2.x * canvas.width;
+                const y2 = node2.y * canvas.height;
+
+                const edgeKey = [nodeId1, nodeId2].sort().join("-");
+                const isVisited = visitedEdges.has(edgeKey);
+
+                ctx.shadowColor = isVisited ? COLORS[idx % COLORS.length] : "rgba(100, 116, 139, 0.3)";
+                ctx.shadowBlur = isVisited ? 20 : 8;
+                ctx.strokeStyle = isVisited ? COLORS[idx % COLORS.length] : "#cbd5e1";
+                ctx.lineWidth = isVisited ? 7 : 3;
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+            });
+
+            puzzle.nodes.forEach((node) => {
+                const x = node.x * canvas.width;
+                const y = node.y * canvas.height;
+                const isVisited = path.includes(node.id);
+                const isCurrent = currentNode === node.id;
+
+                ctx.shadowColor = isCurrent ? "rgba(236, 72, 153, 0.8)" : "rgba(99, 102, 241, 0.5)";
+                ctx.shadowBlur = isCurrent ? 25 : 15;
+                ctx.fillStyle = isCurrent ? "#ec4899" : isVisited ? "#10B981" : "#ffffff";
+                ctx.beginPath();
+                ctx.arc(x, y, isCurrent ? 22 : 16, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = "#1F2937";
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+
+                if (isCurrent) {
+                    ctx.beginPath();
+                    ctx.arc(x, y, 30, 0, Math.PI * 2);
+                    ctx.strokeStyle = "#ec4899";
+                    ctx.lineWidth = 2;
+                    ctx.globalAlpha = 0.6;
+                    ctx.stroke();
+                    ctx.globalAlpha = 1;
+                }
+            });
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progress = (visitedEdges.size / puzzle.edges.length) * 100;
+            progressBar.style.width = progress + "%";
+            progressBar.textContent = Math.round(progress) + "%";
+        }
+
+        function getNodeAtPosition(x, y) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const canvasX = (x - rect.left) * scaleX;
+            const canvasY = (y - rect.top) * scaleY;
+
+            return puzzle.nodes.find((node) => {
+                const nodeX = node.x * canvas.width;
+                const nodeY = node.y * canvas.height;
+                const distance = Math.sqrt(Math.pow(nodeX - canvasX, 2) + Math.pow(nodeY - canvasY, 2));
+                return distance < 35;
+            });
+        }
+
+        function handleStart(x, y) {
+            const node = getNodeAtPosition(x, y);
+            if (node) {
+                isDrawing = true;
+                currentNode = node.id;
+                path = [node.id];
+                visitedEdges = new Set();
+                invalidPathActive = false;
+                playConnectSound();
+                drawPuzzle();
+            }
+        }
+
+        function handleMove(x, y) {
+            if (!isDrawing || !currentNode) return;
+
+            const node = getNodeAtPosition(x, y);
+            if (node && node.id !== currentNode) {
+                const edge = puzzle.edges.find(
+                    (e) => (e[0] === currentNode && e[1] === node.id) || (e[1] === currentNode && e[0] === node.id)
+                );
+
+                if (edge) {
+                    const edgeKey = [edge[0], edge[1]].sort().join("-");
+                    if (!visitedEdges.has(edgeKey)) {
+                        visitedEdges.add(edgeKey);
+                        path.push(node.id);
+                        currentNode = node.id;
+                        invalidPathActive = false;
+                        playConnectSound();
+                        drawPuzzle();
+
+                        if (visitedEdges.size === puzzle.edges.length) {
+                            setTimeout(() => showWinModal(), 300);
+                        }
+                    }
+                } else {
+                    if (!invalidPathActive) {
+                        invalidPathActive = true;
+                        playInvalidSound();
+                    }
+                }
+            }
+        }
+
+        function handleEnd() {
+            if (isDrawing && visitedEdges.size < puzzle.edges.length && visitedEdges.size > 0) {
+                showLoseModal();
+            }
+            isDrawing = false;
+            invalidPathActive = false;
+        }
+
+        canvas.addEventListener("mousedown", (e) => handleStart(e.clientX, e.clientY));
+        canvas.addEventListener("mousemove", (e) => handleMove(e.clientX, e.clientY));
+        canvas.addEventListener("mouseup", handleEnd);
+        canvas.addEventListener("mouseleave", handleEnd);
+
+        canvas.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            handleStart(touch.clientX, touch.clientY);
+        });
+
+        canvas.addEventListener("touchmove", (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            handleMove(touch.clientX, touch.clientY);
+        });
+
+        canvas.addEventListener("touchend", (e) => {
+            e.preventDefault();
+            handleEnd();
+        });
+
+        document.getElementById("resetBtn").addEventListener("click", () => {
+            path = [];
+            visitedEdges = new Set();
+            currentNode = null;
+            isDrawing = false;
+            invalidPathActive = false;
+            drawPuzzle();
+            playSound(300, 0.1);
+        });
+
+        document.getElementById("nextPuzzleBtn").addEventListener("click", () => {
+            currentPuzzleIndex = (currentPuzzleIndex + 1) % puzzles.length;
+            puzzle = puzzles[currentPuzzleIndex];
+            
+            path = [];
+            visitedEdges = new Set();
+            currentNode = null;
+            isDrawing = false;
+            invalidPathActive = false;
+            hasRetried = false;
+            
+            playPuzzleChangeSound();
+            createParticles();
+            drawPuzzle();
+        });
+
+        function createParticles() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement("div");
+                    particle.className = "particle";
+                    particle.style.left = Math.random() * 100 + "%";
+                    particle.style.top = Math.random() * 100 + "%";
+                    particle.style.width = Math.random() * 8 + 4 + "px";
+                    particle.style.height = particle.style.width;
+                    particle.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+                    particle.style.setProperty("--tx", (Math.random() - 0.5) * 200 + "px");
+                    particle.style.animation = `particleFloat ${Math.random() * 1.5 + 1}s ease-out forwards`;
+                    document.body.appendChild(particle);
+
+                    setTimeout(() => particle.remove(), 2500);
+                }, i * 30);
+            }
+        }
+
+        function showWinModal() {
+            playWinSound();
+            createConfetti();
+            createParticles();
+            createRocket();
+            document.getElementById("winModal").style.display = "flex";
+        }
+
+        function createRocket() {
+            const rocketPositions = [
+                { left: window.innerWidth / 2 - 80, delay: 0 },
+                { left: window.innerWidth / 2 + 80, delay: 200 }
+            ];
+
+            rocketPositions.forEach(pos => {
+                setTimeout(() => {
+                    const rocket = document.createElement("div");
+                    rocket.className = "rocket";
+                    rocket.textContent = "🚀";
+                    rocket.style.left = pos.left + "px";
+                    rocket.style.top = window.innerHeight - 100 + "px";
+                    document.body.appendChild(rocket);
+
+                    // Create rocket trail particles
+                    for (let i = 0; i < 30; i++) {
+                        setTimeout(() => {
+                            const trail = document.createElement("div");
+                            trail.className = "rocket-trail";
+                            trail.style.left = (pos.left + (Math.random() - 0.5) * 40) + "px";
+                            trail.style.top = (window.innerHeight - 100 - i * 20) + "px";
+                            trail.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+                            trail.style.animation = `trailFade 1s ease-out forwards`;
+                            document.body.appendChild(trail);
+                            setTimeout(() => trail.remove(), 1000);
+                        }, i * 50);
+                    }
+
+                    setTimeout(() => rocket.remove(), 3000);
+                }, pos.delay);
+            });
+        }
+
+        document.getElementById("continueBtn").addEventListener("click", () => {
+            window.location.href = "https://forms.gle/bkEx8hBAXyg6gqFKA";
+        });
+
+        function showLoseModal() {
+            playLoseSound();
+            const modal = document.getElementById("loseModal");
+            const message = document.getElementById("loseMessage");
+            const buttons = document.getElementById("loseButtons");
+
+            if (hasRetried) {
+                message.textContent = "You've used your retry chance";
+                buttons.innerHTML = '<button id="endBtn2">Continue to Form</button>';
+                document.getElementById("endBtn2").addEventListener("click", () => {
+                    window.location.href = "https://forms.gle/bkEx8hBAXyg6gqFKA";
+                });
+            } else {
+                message.textContent = "Want to try again?";
+                buttons.innerHTML = '<button id="retryBtn">🔄 Retry</button><button id="endBtn">End Game</button>';
+
+                document.getElementById("retryBtn").addEventListener("click", () => {
+                    hasRetried = true;
+                    modal.style.display = "none";
+                    path = [];
+                    visitedEdges = new Set();
+                    currentNode = null;
+                    isDrawing = false;
+                    invalidPathActive = false;
+                    drawPuzzle();
+                    playSound(440, 0.1);
+                });
+
+                document.getElementById("endBtn").addEventListener("click", () => {
+                    window.location.href = "https://forms.gle/bkEx8hBAXyg6gqFKA";
+                });
+            }
+
+            modal.style.display = "flex";
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement("div");
+                    confetti.className = "confetti";
+                    confetti.style.left = Math.random() * 100 + "%";
+                    confetti.style.top = "-10px";
+                    confetti.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+                    confetti.style.animationDuration = Math.random() * 2 + 2.5 + "s";
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 4500);
+                }, i * 25);
+            }
+        }
+    </script>
+</body>
+</html>
